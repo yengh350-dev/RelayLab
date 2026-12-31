@@ -1,0 +1,146 @@
+{
+  "title": "双重停用压力测试",
+  "source": "明理楼 A 区",
+  "note": "B201 追加停用，测试设备短缺时的人工交接。",
+  "slots": ["08:30", "10:20", "13:30", "15:20"],
+  "rooms": [
+    {
+      "id": "B201",
+      "building": "知行楼",
+      "cap": 48,
+      "tags": ["通用", "图形", "计算"],
+      "walk": 4,
+      "access": true,
+      "open": []
+    },
+    {
+      "id": "C105",
+      "building": "格物楼",
+      "cap": 40,
+      "tags": ["通用", "计算"],
+      "walk": 7,
+      "access": true,
+      "open": [0, 1, 2]
+    },
+    {
+      "id": "D302",
+      "building": "启新楼",
+      "cap": 36,
+      "tags": ["通用", "图形"],
+      "walk": 9,
+      "access": false,
+      "open": [0, 1, 3]
+    },
+    {
+      "id": "E102",
+      "building": "致远楼",
+      "cap": 56,
+      "tags": ["通用", "网络"],
+      "walk": 12,
+      "access": true,
+      "open": [1, 2, 3]
+    }
+  ],
+  "courses": [
+    {
+      "id": "CS01",
+      "name": "程序设计",
+      "size": 36,
+      "teacher": "田老师",
+      "tag": "通用",
+      "at": 0,
+      "latest": 1,
+      "access": false
+    },
+    {
+      "id": "CS02",
+      "name": "图形渲染",
+      "size": 44,
+      "teacher": "林老师",
+      "tag": "图形",
+      "at": 0,
+      "latest": 1,
+      "access": true
+    },
+    {
+      "id": "CS03",
+      "name": "数值计算",
+      "size": 38,
+      "teacher": "彭老师",
+      "tag": "计算",
+      "at": 0,
+      "latest": 1,
+      "access": false
+    },
+    {
+      "id": "CS04",
+      "name": "机器视觉",
+      "size": 42,
+      "teacher": "田老师",
+      "tag": "计算",
+      "at": 1,
+      "latest": 2,
+      "access": false
+    },
+    {
+      "id": "CS05",
+      "name": "数字媒体",
+      "size": 32,
+      "teacher": "韩老师",
+      "tag": "图形",
+      "at": 1,
+      "latest": 3,
+      "access": false
+    },
+    {
+      "id": "CS06",
+      "name": "网络组建",
+      "size": 50,
+      "teacher": "周老师",
+      "tag": "网络",
+      "at": 1,
+      "latest": 2,
+      "access": false
+    },
+    {
+      "id": "CS07",
+      "name": "数据结构",
+      "size": 40,
+      "teacher": "彭老师",
+      "tag": "通用",
+      "at": 2,
+      "latest": 3,
+      "access": true
+    },
+    {
+      "id": "CS08",
+      "name": "交互设计",
+      "size": 35,
+      "teacher": "韩老师",
+      "tag": "图形",
+      "at": 2,
+      "latest": 3,
+      "access": true
+    },
+    {
+      "id": "CS09",
+      "name": "三维建模",
+      "size": 45,
+      "teacher": "林老师",
+      "tag": "图形",
+      "at": 2,
+      "latest": 3,
+      "access": false
+    },
+    {
+      "id": "CS10",
+      "name": "网络协议",
+      "size": 48,
+      "teacher": "周老师",
+      "tag": "网络",
+      "at": 3,
+      "latest": 3,
+      "access": false
+    }
+  ]
+}

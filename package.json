@@ -1,0 +1,16 @@
+{
+  "name": "relaylab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "高校实验课停用恢复与复核工作台",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.js",
+    "bench": "node tests/bench.js",
+    "start": "node scripts/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

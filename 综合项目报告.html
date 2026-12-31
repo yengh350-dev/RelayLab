@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>续课 RelayLab · 综合项目报告</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182e49;background:#eef2f7;font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:960px;margin:auto;background:white}article,header,footer{padding:35px 7%}header{background:#112a51;color:white;padding-top:52px}h1,h2,h3,p{margin:0}h1{font-size:42px;line-height:1.25;margin:22px 0 8px}header p{font-size:20px;color:#cae1ff}header small{color:#acdbc9}article{border-bottom:1px solid #dae3ee}h2{font-size:24px;margin-bottom:15px;line-height:1.5}h3{font-size:17px;margin:18px 0 6px}p{margin:10px 0}strong{color:#1643ac}aside{background:#e8f5f0;padding:16px 22px;margin:20px 0 0;color:#115447}table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}th,td{text-align:left;border-bottom:1px solid #dce4ed;padding:9px 10px}th{background:#f2f6fa}small,footer{color:#546582;font-size:14px}summary{cursor:pointer;color:#1546b5;padding:10px 0}a{color:#174aa7}figure{margin:18px 0}.bar{display:grid;grid-template-columns:120px 1fr 72px;align-items:center;gap:12px;margin:13px 0;font-size:14px}.bar span{background:#eff3f8}.bar i{display:block;background:#829abb;height:20px}.bar:last-child i{background:#1956cf}.bar b{text-align:right}.wide{overflow:auto}.wide table{min-width:510px}code{font-size:14px;background:#eff3f8;padding:3px 6px}li{margin:8px 0}
+@media(max-width:550px){header,article,footer{padding:24px 5%}h1{font-size:31px}h2{font-size:21px}.bar{grid-template-columns:104px 1fr 58px;gap:5px}body{font-size:15px}th,td{padding:7px 5px}}
+@media print{body{background:#fff;font-size:11pt}header{background:white;color:#142a49;padding-top:0}header p,header small{color:#142a49}article,header,footer{padding:16px 0}h2,h3{break-after:avoid}tr,figure,aside{break-inside:avoid}.bar i{print-color-adjust:exact}details{display:block}.wide{overflow:visible}}
+</style>
+<main>
+<header><small>开源技术创新应用　综合项目报告　v1.0</small><h1>续课 RelayLab</h1><p>高校实验室突发停用后的调课决策与多智能体复核</p></header>
+<article><h2>把最近的机房留给谁？</h2>
+<p>早上 8 点，两间机房临时停用。36 人的程序设计班可以去步行 4 分钟的 B201，也可以去步行 9 分钟的 D302。另一个 44 人的图形渲染班要求图形设备和无障碍通行，只有 B201 能接。如果先给第一门课分配最近的机房，后面会发生什么？</p>
+<p>在这个模拟案例里，图形渲染被推到第二段，机器视觉又被推到第三段，下午的三维建模最终没有场地。把普通课改去 D302，整条冲突链就能解开。</p>
+<aside>同样的 4 间备用机房、4 个时段、10 门课，全局调度安置 <b>410 人次</b>，比逐门就近分配多 45 人次。375 人次按时，35 人次延后一段。数字来自内置模拟课表。</aside>
+</article>
+<article><h2>同一件事，四个角色分开处理</h2>
+<p>管理员核实机房开放和设备，教师给出最晚能上的时段，教务在统一课表中查看冲突，再决定能否交接。系统用四个确定性模块实现这条协作链，离线运行，无模型服务或账号依赖。</p>
+<table><thead><tr><th>处理角色</th><th>交付物与限制</th></tr></thead><tbody>
+<tr><td>需求核对</td><td>检查输入，列出每门课可用的机房，标出只有一间可选的课程。</td></tr>
+<tr><td>全局排课</td><td>保留就近排法供对照，搜索满足全部硬约束的组合。</td></tr>
+<tr><td>独立复核</td><td>从原始记录重算，拦截容量、设备、通行、时间及占用冲突。</td></tr>
+<tr><td>交接起草</td><td>已排课程生成调整草稿，未排课程转人工。输入更新即撤销复核。</td></tr>
+</tbody></table>
+<h3>从其他业务场景中借鉴了什么</h3>
+<p>对照 11 类业务场景，续课借鉴了轨交与网络运维的分工，商品、售后、差旅和运费项目的校验与复核，物业、政务、Issue 分诊的例外处理，课程助手的版本意识，以及门店调拨的资源分配思路。新增的决策环节是可比较的排课方案、机房停用反事实推演与独立复算。逐项对应关系见工程内的业务挖掘文档。</p>
+</article>
+<article><h2>先保障能上课的人次，再比较代价</h2>
+<p>一门课只能放进一个开放时段，不能拆班。同一个房间或同一位教师在同一段只能承担一门课。设备、座位和无障碍通行必须全部满足。设备不匹配时，即使还有空位也不能排入。</p>
+<p>目标依次为未安置人次最少、延误人次乘时段数最少、步行人分钟最少、未安置课程数最少。只有上一级相同，才比较下一级。交互设计与三维建模都要用 B201，分别有 35 人和 45 人。两班都能安置的前提下，延后较小班一段的代价较低。</p>
+<h3>搜索如何结束</h3>
+<p>先按录入顺序和候选最少优先各排一次，取较优结果。随后逐门探索其他组合。暂时允许剩余课程争用同一资源，算出一个过于乐观的成本。如果连这个成本也不优于现有方案，就不必再试下去。位图快速检查房间与教师占用。</p>
+<p>当所有分支都已检查或被证明不可能改进，界面才显示已证最优。访问 180,000 个节点仍未完成时，系统报告可行解并保留复核步骤。</p>
+</article>
+<article><h2>哪间机房最值得优先确认？</h2>
+<p>固定其他条件，每次单独关闭一间备用机房。按重新计算后的安置损失，B201 对这次事件影响最大。它只有 48 座，稀缺性来自设备、通行与开放时段的组合。</p>
+<div class="wide"><table><tr><th>关闭机房</th><th>可安置人次</th><th>待协调人次</th><th>延误人次·段</th></tr>
+<tr><td>不追加关闭</td><td>410</td><td>0</td><td>35</td></tr>
+<tr><td>B201</td><td>244</td><td><strong>166</strong></td><td>0</td></tr>
+<tr><td>E102</td><td>312</td><td>98</td><td>35</td></tr>
+<tr><td>C105</td><td>375</td><td>35</td><td>125</td></tr>
+<tr><td>D302</td><td>378</td><td>32</td><td>73</td></tr>
+</table></div>
+<small>关闭 B201 后的零延误只针对已安置课程。未安置的 166 人次必须单列，避免误读。</small>
+</article>
+<article><h2>完整搜索比快速排法多解决了多少问题？</h2>
+<p>固定 500 个随机种子，每组 10 门课程、4 间机房和 4 个时段。三种算法读取同一输入，累计需求 188,786 人次。下图给出总安置人次除以总需求，横轴从 0 到 100%。</p>
+<figure><div class="bar">就近先排<span><i style="width:66.66%"></i></span><b>66.66%</b></div><div class="bar">两种排法择优<span><i style="width:75.23%"></i></span><b>75.23%</b></div><div class="bar">完整搜索<span><i style="width:78.34%"></i></span><b>78.34%</b></div></figure>
+<p>完整搜索合计安置 147,897 人次，比两种快速排法择优多 5,879 人次。500 组中有 266 组安置更多，另有 99 组在安置人次不变的情况下改善了次级目标。所有实例均在搜索预算内完成。</p>
+<p>另用 300 组小实例独立穷举，逐项比对四个目标值，全部一致。工程中保留生成器、测试与结果快照。上述结果衡量模拟数据上的计算表现，无法直接推断学校的实际收益。</p>
+</article>
+<article><h2>交接之前，哪些问题仍需人确认？</h2>
+<ul><li>设备授权、真实可用座位、无障碍路线与课间转场时间需现场核实。现有模型把步行当作成本，未校验两节课之间是否来得及转场。</li>
+<li>按人次优先可能使小班多次延期。扩大应用范围前应加入跨事件公平性与申诉机制。</li>
+<li>支持单日最多 12 门课、6 间机房、5 段。假定各班不重叠，教师用唯一代号，时间窗连续。浏览器记录不能代替正式身份认证或不可篡改日志。</li></ul>
+<p>本次完成了桌面模拟走查与浏览器回归。真人访谈、实地测量和教务系统接入尚未开展。工程内提供访谈问题、现场取证方案与验收条件。</p>
+</article>
+<footer>复现实验时，在项目目录运行 <code>npm test</code> 和 <code>npm run bench</code>。直接打开 index.html 即可演示。规则版本 RL-1.0，源码采用 MIT 许可。</footer>
+</main></html>

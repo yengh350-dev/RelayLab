@@ -1,0 +1,1910 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>续课 RelayLab · 实验课恢复调度</title>
+<style>:root {
+  --ink: #142742;
+  --muted: #526682;
+  --line: #dce3ec;
+  --blue: #204bd4;
+  --mist: #f3f6fb;
+  --green: #086658;
+  --amber: #8b4b0a;
+  --red: #ae3529;
+  font:
+    15px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Microsoft Yahei",
+    sans-serif;
+  color: var(--ink);
+  background: #f5f7fb;
+  font-variant-numeric: tabular-nums;
+  scrollbar-color: #aab9cd transparent;
+  caret-color: var(--blue);
+}
+* {
+  box-sizing: border-box;
+}
+::selection {
+  background: #c9dcff;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 1px solid #c8d3e2;
+  background: white;
+  padding: 8px 15px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 550;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+button:hover {
+  background: #edf2fc;
+  border-color: #869dcb;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #5c8bfa;
+  outline-offset: 2px;
+}
+.primary {
+  color: white;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.primary:hover {
+  background: #153cae;
+}
+.link {
+  color: var(--blue);
+  background: transparent;
+  border: none;
+  padding: 6px 4px;
+}
+.wrap {
+  width: min(1400px, 93%);
+  margin: auto;
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.bar,
+.brand,
+nav,
+.row,
+.tools,
+.key,
+.tabs {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  height: 72px;
+  gap: 5vw;
+}
+.brand {
+  font-size: 21px;
+  font-weight: 750;
+  gap: 9px;
+  white-space: nowrap;
+}
+.brand span {
+  font-size: 18px;
+  letter-spacing: -0.6px;
+  margin-left: -4px;
+}
+.meta {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--muted);
+}
+.meta:before,
+.legend:before {
+  display: inline-block;
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 7px;
+  background: #138673;
+}
+nav {
+  height: 100%;
+  gap: 26px;
+}
+nav button {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  padding: 4px 1px 0;
+  background: transparent;
+  font-size: 15px;
+  color: var(--muted);
+}
+nav button.active {
+  color: var(--blue);
+  border-color: var(--blue);
+  font-weight: 650;
+}
+main {
+  padding: 30px 0 48px;
+}
+.row {
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tools,
+.key {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+h1 {
+  font-size: 27px;
+  letter-spacing: -0.5px;
+  line-height: 1.3;
+}
+h2 {
+  font-size: 18px;
+}
+h3 {
+  font-size: 16px;
+}
+p,
+small,
+.sub {
+  color: var(--muted);
+}
+p {
+  font-size: 14px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+h1 + p,
+h2 + p,
+h3 + p {
+  margin-top: 6px;
+}
+small,
+.sub,
+.key {
+  font-size: 13px;
+}
+.intro {
+  margin-bottom: 24px;
+}
+.intro p {
+  max-width: 68ch;
+}
+.flag {
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 5px;
+  padding: 4px 8px;
+  color: var(--amber);
+  background: #ffedcb;
+  white-space: nowrap;
+}
+.good {
+  color: var(--green);
+  background: #e0f5ec;
+}
+.bad {
+  background: #fce9e6;
+  color: var(--red);
+}
+.panel {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 12px;
+  min-width: 0;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 325px;
+  gap: 20px;
+  align-items: start;
+}
+.pad {
+  padding: 22px;
+}
+.section {
+  padding: 19px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.tabs {
+  background: #eef2f8;
+  border-radius: 8px;
+  padding: 4px;
+  gap: 3px;
+}
+.tabs button {
+  padding: 6px 13px;
+  font-size: 14px;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--muted);
+}
+.tabs .active {
+  color: #163eaf;
+  background: white;
+  border-color: #dce4f3;
+  box-shadow: 0 2px 4px #213c7510;
+}
+.compare {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  padding: 18px 22px;
+  background: #f9fbff;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.compare strong {
+  font-size: 23px;
+  margin-right: 3px;
+}
+.compare span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.compare .delta {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--green);
+  font-weight: 600;
+}
+.key {
+  color: var(--muted);
+  gap: 16px;
+}
+.legend:before {
+  border-radius: 2px;
+  background: #80cfb8;
+}
+.late:before {
+  background: #f4b761;
+}
+.blocked:before,
+.off {
+  background: repeating-linear-gradient(-45deg, #e3e9f2 0 1px, #f4f6fa 1px 6px);
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+}
+th,
+td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+th {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+tr:last-child td {
+  border-bottom: none;
+}
+.grid {
+  table-layout: fixed;
+  min-width: 660px;
+}
+.grid td,
+.grid th {
+  border-right: 1px solid var(--line);
+  text-align: center;
+}
+.grid tr > :last-child {
+  border-right: 0;
+}
+.grid th {
+  padding: 14px 0;
+  color: #374e71;
+  font-size: 15px;
+}
+.grid td {
+  padding: 6px;
+  height: 96px;
+}
+.grid tr > :first-child {
+  width: 125px;
+  text-align: left;
+  padding-left: 20px;
+}
+.grid td:first-child {
+  background: #fafbfd;
+}
+.grid b {
+  font-size: 16px;
+}
+.grid small,
+.slot span {
+  display: block;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.slot {
+  border: 1px solid transparent;
+  background: #def3ec;
+  color: #11574c;
+  min-height: 82px;
+  height: 100%;
+  width: 100%;
+  padding: 9px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.slot span {
+  font-weight: 450;
+}
+.slot.delay {
+  background: #fff0d3;
+  color: #874507;
+}
+.slot:hover,
+.slot.chosen {
+  border-color: #204bd4;
+  background: #e7efff;
+  color: #173d9f;
+}
+.slot.chosen {
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.open {
+  color: #748399;
+  font-size: 13px;
+}
+.bottom {
+  border-top: 1px solid var(--line);
+  padding: 14px 22px;
+}
+.detail h2 {
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+.detail h3 {
+  margin-bottom: 10px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 11px;
+  margin: 18px 0 0;
+  font-size: 14px;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.proof {
+  padding: 14px;
+  background: #eff4ff;
+  color: #234489;
+  border-radius: 7px;
+  margin-top: 16px;
+}
+.item {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.item:last-child {
+  border-bottom: 0;
+}
+.item p {
+  font-size: 13px;
+  margin-top: 4px;
+}
+.wide {
+  width: 100%;
+  margin-top: 16px;
+}
+.gap {
+  margin-top: 18px;
+}
+.risk {
+  color: var(--red);
+}
+.em {
+  color: var(--blue);
+}
+.safe {
+  color: var(--green);
+}
+.caption {
+  font-size: 13px;
+  margin-top: 14px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.tag {
+  font-size: 12px;
+  color: #34517c;
+  background: #ecf1f8;
+  border-radius: 4px;
+  padding: 4px 7px;
+  display: inline-block;
+  margin: 2px;
+}
+.measure {
+  height: 12px;
+  background: #e9eef6;
+  margin: 8px 0 14px;
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+}
+.measure i {
+  background: #2162cf;
+}
+.measure i + i {
+  background: #efac45;
+}
+.measure i + i + i {
+  background: #ce6559;
+}
+.explain {
+  line-height: 1.8;
+  font-size: 14px;
+}
+.pending {
+  background: #fff4ee;
+  border-bottom: 1px solid #f3d6c9;
+  padding: 12px 22px;
+}
+.pending button {
+  margin: 3px 5px;
+}
+.pending strong {
+  color: var(--red);
+  font-size: 14px;
+}
+.logs {
+  max-height: 390px;
+  overflow: auto;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 550;
+}
+input,
+select,
+textarea {
+  padding: 9px 11px;
+  border: 1px solid #c2cede;
+  border-radius: 7px;
+  min-width: 0;
+  background: white;
+  width: 100%;
+  margin-top: 6px;
+  font-weight: 400;
+}
+textarea {
+  min-height: 94px;
+  resize: vertical;
+}
+.full {
+  grid-column: 1/-1;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 0;
+}
+.check input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+dialog {
+  padding: 25px;
+  width: min(560px, 94vw);
+  border: 0;
+  border-radius: 13px;
+  color: inherit;
+  box-shadow: 0 20px 60px #0c223935;
+}
+dialog::backdrop {
+  background: #10223c66;
+}
+.error {
+  color: var(--red);
+  font-size: 14px;
+  margin: 12px 0;
+}
+#toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  border-radius: 7px;
+  background: #152c48;
+  color: white;
+  z-index: 10;
+  max-width: 94%;
+  pointer-events: none;
+}
+#toast:empty {
+  display: none;
+}
+.flip {
+  animation: shift 0.24s cubic-bezier(0.15, 0.8, 0.2, 1);
+}
+@keyframes shift {
+  from {
+    transform: translateY(3px);
+    filter: saturate(0.35);
+  }
+  to {
+    transform: none;
+    filter: none;
+  }
+}
+.data {
+  min-width: 660px;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.fine {
+  line-height: 1.7;
+  color: var(--muted);
+  font-size: 13px;
+}
+.review {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(320px, 1fr);
+  gap: 20px;
+}
+.review .pad {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1130px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .detail .section {
+    border: 0;
+  }
+  .meta {
+    font-size: 12px;
+  }
+  .bar {
+    gap: 3vw;
+  }
+  .grid td {
+    height: 84px;
+  }
+  .slot {
+    min-height: 70px;
+  }
+}
+@media (max-width: 850px) {
+  .bar {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 12px;
+    gap: 7px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    height: 47px;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  nav button {
+    font-size: 14px;
+  }
+  .review,
+  .pair,
+  .detail {
+    grid-template-columns: 1fr;
+  }
+  .wrap {
+    width: 94%;
+  }
+  main {
+    padding-top: 21px;
+  }
+  h1 {
+    font-size: 23px;
+  }
+  .section,
+  .pad,
+  .compare,
+  .bottom {
+    padding: 15px;
+  }
+  .compare {
+    gap: 8px 16px;
+  }
+  .compare strong {
+    font-size: 19px;
+  }
+  .compare .delta {
+    margin-left: 0;
+  }
+  .intro {
+    margin-bottom: 15px;
+  }
+  .grid tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #fafbfd !important;
+    width: 100px;
+    padding-left: 10px;
+  }
+  .grid {
+    min-width: 590px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .brand span {
+    font-size: 16px;
+  }
+  .brand svg {
+    width: 31px;
+    height: 31px;
+  }
+  .tools {
+    gap: 6px;
+  }
+  button {
+    padding: 8px 10px;
+  }
+  .layout {
+    gap: 12px;
+  }
+  .fields {
+    gap: 10px;
+  }
+  .key {
+    gap: 9px;
+  }
+  .intro .tools {
+    width: 100%;
+  }
+  .meta {
+    font-size: 11px;
+  }
+  .detail .section {
+    border-bottom: 1px solid var(--line);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  header,
+  button:not(.slot),
+  .tools,
+  #toast {
+    display: none !important;
+  }
+  .layout,
+  .review,
+  .detail,
+  .pair {
+    display: block;
+  }
+  .panel,
+  .item {
+    break-inside: avoid;
+  }
+  .scroll,
+  .logs {
+    overflow: visible;
+    max-height: none;
+  }
+  .wrap {
+    width: 100%;
+  }
+  body {
+    background: white;
+  }
+  .slot {
+    border: 1px solid;
+  }
+}
+.slot.delay.chosen,
+.slot.delay:hover {
+  background: #ffedc6;
+  color: #794000;
+  border-color: var(--blue);
+}
+.open {
+  color: #546987;
+}
+.swipe {
+  display: none;
+}
+@media (max-width: 850px) {
+  .swipe {
+    display: block;
+    background: #f7f9fd;
+    padding: 6px 15px;
+    font-size: 12px;
+    color: #526682;
+  }
+  .scroll:not(.overflow) > .swipe {
+    display: none;
+  }
+}
+</style></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" fill="none" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#204bd4"/><path d="M8 13h12l5 5m7 9H20l-5-5M8 27h5l14-14h5" stroke="white" stroke-width="3.25" stroke-linejoin="round"/><path d="M26 8l6 5-6 5" stroke="#a7f4db" stroke-width="3"/></svg>续课 <span>RelayLab</span></div>
+<nav id="nav" aria-label="主要功能"></nav>
+<div class="meta" id="save"></div></div></header>
+<main class="wrap" id="main"></main><div role="status" id="toast"></div>
+<dialog id="dlg"><div id="inside"></div></dialog>
+<input type="file" id="file" accept=".json" hidden>
+<script>const seed={
+  "title": "明理楼机房临时停用",
+  "source": "明理楼 A 区",
+  "note": "A201、A203 停用半天。实验中心已提供四间备用机房，须在今日内完成转排。",
+  "slots": ["08:30", "10:20", "13:30", "15:20"],
+  "rooms": [
+    {
+      "id": "B201",
+      "building": "知行楼",
+      "cap": 48,
+      "tags": ["通用", "图形", "计算"],
+      "walk": 4,
+      "access": true,
+      "open": [0, 1, 2, 3]
+    },
+    {
+      "id": "C105",
+      "building": "格物楼",
+      "cap": 40,
+      "tags": ["通用", "计算"],
+      "walk": 7,
+      "access": true,
+      "open": [0, 1, 2]
+    },
+    {
+      "id": "D302",
+      "building": "启新楼",
+      "cap": 36,
+      "tags": ["通用", "图形"],
+      "walk": 9,
+      "access": false,
+      "open": [0, 1, 3]
+    },
+    {
+      "id": "E102",
+      "building": "致远楼",
+      "cap": 56,
+      "tags": ["通用", "网络"],
+      "walk": 12,
+      "access": true,
+      "open": [1, 2, 3]
+    }
+  ],
+  "courses": [
+    {
+      "id": "CS01",
+      "name": "程序设计",
+      "size": 36,
+      "teacher": "田老师",
+      "tag": "通用",
+      "at": 0,
+      "latest": 1,
+      "access": false
+    },
+    {
+      "id": "CS02",
+      "name": "图形渲染",
+      "size": 44,
+      "teacher": "林老师",
+      "tag": "图形",
+      "at": 0,
+      "latest": 1,
+      "access": true
+    },
+    {
+      "id": "CS03",
+      "name": "数值计算",
+      "size": 38,
+      "teacher": "彭老师",
+      "tag": "计算",
+      "at": 0,
+      "latest": 1,
+      "access": false
+    },
+    {
+      "id": "CS04",
+      "name": "机器视觉",
+      "size": 42,
+      "teacher": "田老师",
+      "tag": "计算",
+      "at": 1,
+      "latest": 2,
+      "access": false
+    },
+    {
+      "id": "CS05",
+      "name": "数字媒体",
+      "size": 32,
+      "teacher": "韩老师",
+      "tag": "图形",
+      "at": 1,
+      "latest": 3,
+      "access": false
+    },
+    {
+      "id": "CS06",
+      "name": "网络组建",
+      "size": 50,
+      "teacher": "周老师",
+      "tag": "网络",
+      "at": 1,
+      "latest": 2,
+      "access": false
+    },
+    {
+      "id": "CS07",
+      "name": "数据结构",
+      "size": 40,
+      "teacher": "彭老师",
+      "tag": "通用",
+      "at": 2,
+      "latest": 3,
+      "access": true
+    },
+    {
+      "id": "CS08",
+      "name": "交互设计",
+      "size": 35,
+      "teacher": "韩老师",
+      "tag": "图形",
+      "at": 2,
+      "latest": 3,
+      "access": true
+    },
+    {
+      "id": "CS09",
+      "name": "三维建模",
+      "size": 45,
+      "teacher": "林老师",
+      "tag": "图形",
+      "at": 2,
+      "latest": 3,
+      "access": false
+    },
+    {
+      "id": "CS10",
+      "name": "网络协议",
+      "size": 48,
+      "teacher": "周老师",
+      "tag": "网络",
+      "at": 3,
+      "latest": 3,
+      "access": false
+    }
+  ]
+}
+;</script>
+<script>"use strict";
+/* A planning agent works on candidates. The verifier never consumes those candidates. */
+const Relay = (() => {
+  const rules = "RL-1.0";
+  const demand = (ok, msg) => {
+    if (!ok) throw new Error(msg);
+  };
+  function validate(d) {
+    const str = (s, n = 24) =>
+      typeof s === "string" &&
+      !!s.trim() &&
+      s === s.trim() &&
+      s.length <= n &&
+      !/[\x00-\x1f]/.test(s);
+    const int = (x, l, h) => Number.isInteger(x) && x >= l && x <= h;
+    const unique = (a) => new Set(a).size === a.length;
+    const list = (a, n) => Array.isArray(a) && int(a.length, 1, n);
+    demand(
+      d && str(d.title, 50) && str(d.source) && str(d.note, 250),
+      "请填写事件名称、原地点及说明",
+    );
+    demand(
+      list(d.slots, 5) &&
+        d.slots.every(
+          (s, i) =>
+            /^([01]\d|2[0-3]):[0-5]\d$/.test(s) && (!i || s > d.slots[i - 1]),
+        ),
+      "时段须按 HH:MM 递增，最多 5 段",
+    );
+    demand(
+      list(d.rooms, 6) && list(d.courses, 12),
+      "支持 1–6 个机房、1–12 门课",
+    );
+    const slot = (x) => int(x, 0, d.slots.length - 1);
+    for (const a of [d.rooms, d.courses]) {
+      demand(
+        a.every(
+          (x) =>
+            x &&
+            typeof x.id === "string" &&
+            /^[A-Z][A-Z0-9-]{0,9}$/.test(x.id) &&
+            typeof x.access === "boolean",
+        ) && unique(a.map((x) => x.id)),
+        "编号须为大写字母开头的唯一短码，无障碍字段须为布尔值",
+      );
+    }
+    for (const r of d.rooms)
+      demand(
+        str(r.building) &&
+          int(r.cap, 1, 500) &&
+          int(r.walk, 0, 120) &&
+          list(r.tags, 12) &&
+          unique(r.tags) &&
+          r.tags.every((x) => str(x, 12)) &&
+          Array.isArray(r.open) &&
+          r.open.every(slot) &&
+          unique(r.open),
+        r.id + " 容量、设备、步行时间或开放时段有误",
+      );
+    for (const c of d.courses)
+      demand(
+        str(c.name) &&
+          str(c.teacher) &&
+          str(c.tag, 12) &&
+          int(c.size, 1, 500) &&
+          slot(c.at) &&
+          slot(c.latest) &&
+          c.at <= c.latest,
+        c.id + " 课程信息有误，最晚时段不得早于原时段",
+      );
+    return d;
+  }
+  function barriers(c, r, t) {
+    const a = [];
+    if (!r.open.includes(t)) a.push("未开放");
+    if (t < c.at || t > c.latest) a.push("超出时间窗");
+    if (c.size > r.cap) a.push("缺 " + (c.size - r.cap) + " 座");
+    if (c.access && !r.access) a.push("无无障碍通道");
+    if (!r.tags.includes(c.tag)) a.push("缺少" + c.tag + "设备");
+    return a;
+  }
+  const zero = () => [0, 0, 0, 0];
+  const plus = (x, y) => x.map((v, k) => v + y[k]);
+  const compare = (a, b) =>
+    a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3];
+  function candidates(d, c) {
+    const choices = [];
+    d.rooms.forEach((r, i) =>
+      r.open.forEach((t) => {
+        if (!barriers(c, r, t).length)
+          choices.push({
+            room: r.id,
+            t,
+            bit: 1 << (5 * i + t),
+            loss: [0, (t - c.at) * c.size, r.walk * c.size, 0],
+          });
+      }),
+    );
+    choices.sort((a, b) => compare(a.loss, b.loss) || a.bit - b.bit);
+    return choices.concat({
+      room: null,
+      t: null,
+      bit: 0,
+      loss: [c.size, 0, 0, 1],
+    });
+  }
+  // Rebuild feasibility and objective from raw records; no shared constraint filters.
+  function verify(d, rows) {
+    validate(d);
+    const errors = [],
+      seen = new Set(),
+      busy = new Set(),
+      staff = new Set();
+    const loss = zero();
+    if (!Array.isArray(rows) || rows.length !== d.courses.length)
+      return { ok: false, errors: ["记录数不符"] };
+    for (const p of rows) {
+      const c = d.courses.find((c) => c.id === p?.id);
+      if (!c || seen.has(p.id)) {
+        errors.push("课程重复或不存在");
+        continue;
+      }
+      seen.add(p.id);
+      if (p.room === null && p.t === null) {
+        loss[0] += c.size;
+        loss[3]++;
+        continue;
+      }
+      const r = d.rooms.find((r) => r.id === p.room),
+        t = p.t;
+      if (
+        !r ||
+        !Number.isInteger(t) ||
+        !r.open.includes(t) ||
+        c.size > r.cap ||
+        !r.tags.includes(c.tag) ||
+        (c.access && !r.access) ||
+        t < c.at ||
+        t > c.latest
+      ) {
+        errors.push(c.id + " 不满足场地或时段要求");
+        continue;
+      }
+      const k = r.id + "#" + t,
+        h = c.teacher + "#" + t;
+      if (busy.has(k) || staff.has(h)) errors.push(c.id + " 场地或教师冲突");
+      busy.add(k);
+      staff.add(h);
+      loss[1] += (t - c.at) * c.size;
+      loss[2] += r.walk * c.size;
+    }
+    return { ok: !errors.length, errors, loss };
+  }
+  function solve(d, { limit = 180000, greedy = false } = {}) {
+    validate(d);
+    const teachers = [...new Set(d.courses.map((c) => c.teacher))];
+    const tasks = d.courses.map((c, i) => ({
+      c,
+      i,
+      teacher: teachers.indexOf(c.teacher),
+      opts: candidates(d, c),
+    }));
+    const cover = tasks.reduce((s, x) => s + x.c.size, 0);
+    let best = null,
+      answer = [],
+      visited = 0,
+      pruned = 0,
+      cut = false;
+    const busy = Array(teachers.length).fill(0),
+      path = [];
+    const free = (job, q, used) =>
+      !(q.bit & used) && (!q.bit || !(busy[job.teacher] & (1 << q.t)));
+    function take(job, q) {
+      if (q.bit) busy[job.teacher] |= 1 << q.t;
+      path[job.i] = { id: job.c.id, room: q.room, t: q.t };
+    }
+    function firstFit(order) {
+      let cost = zero(),
+        used = 0;
+      for (const job of order) {
+        const q = job.opts.find((x) => free(job, x, used));
+        take(job, q);
+        used |= q.bit;
+        cost = plus(cost, q.loss);
+      }
+      busy.fill(0);
+      if (!best || compare(cost, best) < 0) {
+        best = cost;
+        answer = path.slice();
+      }
+    }
+    firstFit(tasks);
+    if (!greedy) {
+      tasks.sort(
+        (a, b) =>
+          a.opts.length - b.opts.length || b.c.size - a.c.size || a.i - b.i,
+      );
+      firstFit(tasks);
+      function dfs(i, used, cost) {
+        if (visited >= limit) {
+          cut = true;
+          return;
+        }
+        visited++;
+        if (i === tasks.length) {
+          if (compare(cost, best) < 0) {
+            best = cost;
+            answer = path.slice();
+          }
+          return;
+        }
+        // Relax conflicts between all future classes to obtain an admissible lower bound.
+        let lower = cost;
+        for (let j = i; j < tasks.length; j++) {
+          const job = tasks[j];
+          lower = plus(lower, job.opts.find((x) => free(job, x, used)).loss);
+          if (compare(lower, best) >= 0) {
+            pruned++;
+            return;
+          }
+        }
+        const job = tasks[i];
+        for (const q of job.opts) {
+          if (!free(job, q, used)) continue;
+          const next = plus(cost, q.loss);
+          if (compare(next, best) >= 0) {
+            pruned++;
+            break;
+          }
+          const old = busy[job.teacher];
+          take(job, q);
+          dfs(i + 1, used | q.bit, next);
+          busy[job.teacher] = old;
+          if (cut) return;
+        }
+      }
+      dfs(0, 0, zero());
+    }
+    const check = verify(d, answer);
+    demand(
+      check.ok && compare(check.loss, best) === 0,
+      "复核未通过，方案已拦截",
+    );
+    const onTime = answer.reduce(
+      (n, p, i) => n + (p.t === d.courses[i].at ? d.courses[i].size : 0),
+      0,
+    );
+    return {
+      rows: answer,
+      loss: best,
+      cover,
+      recovered: cover - best[0],
+      onTime,
+      optimal: !greedy && !cut,
+      visited,
+      pruned,
+    };
+  }
+  function impact(d, roomId) {
+    const copy = JSON.parse(JSON.stringify(d)),
+      r = copy.rooms.find((x) => x.id === roomId);
+    demand(r, "找不到机房");
+    r.open = r.open.length ? [] : copy.slots.map((_, i) => i);
+    return { data: copy, plan: solve(copy) };
+  }
+  return { rules, validate, solve, verify, barriers, compare, impact };
+})();
+if (typeof module !== "undefined") module.exports = Relay;
+</script><script>"use strict";
+const Team = (() => {
+  const R = typeof require === "function" ? require("./engine.js") : Relay;
+  function intake(d) {
+    R.validate(d);
+    return d.courses.map((c) => {
+      const suitable = d.rooms.filter((r) =>
+        d.slots.some((_, t) => !R.barriers(c, r, t).length),
+      );
+      return { id: c.id, available: suitable.map((r) => r.id) };
+    });
+  }
+  function review(d, plan) {
+    const proof = R.verify(d, plan.rows);
+    if (!proof.ok || R.compare(proof.loss, plan.loss) !== 0)
+      throw Error("约束或指标核验失败");
+    const exceptions = plan.rows
+      .filter((p, i) => p.t !== d.courses[i].at)
+      .map((p) => p.id);
+    return { proof, exceptions };
+  }
+  function draft(d, plan) {
+    review(d, plan);
+    return plan.rows.map((p, i) => {
+      const c = d.courses[i],
+        r = d.rooms.find((x) => x.id === p.room);
+      return {
+        id: c.id,
+        body:
+          c.name +
+          "（" +
+          c.id +
+          "，原定 " +
+          d.slots[c.at] +
+          "）" +
+          (r
+            ? "拟调整至" +
+              r.building +
+              " " +
+              r.id +
+              "，" +
+              d.slots[p.t] +
+              " 开始。从" +
+              d.source +
+              "出发预计步行 " +
+              r.walk +
+              " 分钟。请以教务正式确认为准。"
+            : "尚未匹配到合适机房，请教务协调其他场地或补课时间，暂不安排转场。"),
+      };
+    });
+  }
+  function orchestrate(d) {
+    const matrix = intake(d);
+    const baseline = R.solve(d, { greedy: true }),
+      plan = R.solve(d);
+    const audit = review(d, plan);
+    return {
+      matrix,
+      baseline,
+      plan,
+      audit,
+      messages: draft(d, plan),
+      steps: [
+        [
+          "需求核对",
+          d.courses.length +
+            " 门课，" +
+            d.rooms.length +
+            " 间机房，" +
+            matrix.filter((x) => x.available.length === 1).length +
+            " 门课只有一间兼容机房。",
+        ],
+        [
+          "排课求解",
+          "搜索 " +
+            plan.visited +
+            " 个节点，剪枝 " +
+            plan.pruned +
+            " 次。" +
+            (plan.optimal
+              ? "已完成最优性验证。"
+              : "达到搜索上限，保留当前可行解。"),
+        ],
+        [
+          "独立复核",
+          "逐条检查座位、设备、通行、时窗、占用和教师冲突，并复算目标值。涉及延期或待协调的课程共 " +
+            audit.exceptions.length +
+            " 门。",
+        ],
+        [
+          "通知起草",
+          "已生成 " +
+            plan.rows.length +
+            " 份草稿。未安排的课程仅生成内部协调说明。",
+        ],
+      ],
+    };
+  }
+  return { intake, review, draft, orchestrate };
+})();
+if (typeof module !== "undefined") module.exports = Team;
+</script><script>"use strict";
+const $ = (s) => document.querySelector(s),
+  clone = (o) => JSON.parse(JSON.stringify(o));
+const esc = (s) =>
+  String(s).replace(
+    /[&<>"']/g,
+    (x) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        x
+      ],
+  );
+const button = (text, act, cls = "", id = "") =>
+  `<button type="button" class="${cls}" data-act="${act}" data-id="${esc(id)}">${esc(text)}</button>`;
+const flag = (s, cl = "") => `<span class="flag ${cl}">${esc(s)}</span>`;
+const key = "relaylab-v1",
+  tabs = ["调度工作台", "资源与课程", "方案推演", "复核与交接"];
+let store = { data: clone(seed), rev: 1, logs: [], approved: null },
+  view = 0,
+  greedy = false,
+  selected = "CS08",
+  saved = true,
+  timer,
+  history = [],
+  scenario = null;
+const clock = () => new Date().toLocaleString("zh-CN", { hour12: false });
+try {
+  const old = JSON.parse(localStorage.getItem(key));
+  if (old && Array.isArray(old.logs) && Number.isInteger(old.rev)) {
+    Relay.validate(old.data);
+    store = old;
+  }
+} catch {
+  saved = false;
+}
+let d = store.data,
+  bundle = Team.orchestrate(d);
+function record(text) {
+  store.logs.unshift({ time: clock(), text, rev: store.rev });
+  store.logs = store.logs.slice(0, 80);
+}
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify(store));
+    saved = true;
+  } catch {
+    saved = false;
+  }
+}
+function toast(s) {
+  $("#toast").textContent = s;
+  clearTimeout(timer);
+  timer = setTimeout(() => ($("#toast").textContent = ""), 4200);
+}
+function replace(data, why, undo = false) {
+  const next = Team.orchestrate(data);
+  if (!undo) {
+    history.push(clone(d));
+    if (history.length > 10) history.shift();
+  }
+  d = store.data = data;
+  bundle = next;
+  store.rev++;
+  store.approved = null;
+  greedy = false;
+  scenario = null;
+  record(why);
+  save();
+  render();
+  toast(why + "，已重新排课，须重新复核");
+}
+function jump(n) {
+  view = n;
+  render();
+  window.scrollTo(0, 0);
+}
+function head(title, desc, actions = "") {
+  return `<div class="row intro"><div><div class="tools"><h1>${esc(title)}</h1>${store.approved ? flag("已复核", "good") : flag("待复核")}</div><p>${esc(desc)}</p></div><div class="tools">${actions}</div></div>`;
+}
+const fmt = (p) => (p?.room ? p.room + " · " + d.slots[p.t] : "待协调");
+function board() {
+  const { plan, baseline } = bundle,
+    a = greedy ? baseline : plan,
+    b = greedy ? plan : baseline;
+  const un = a.rows.filter((p) => !p.room);
+  if (!a.rows.some((p) => p.id === selected)) selected = a.rows[0].id;
+  const delta = plan.recovered - baseline.recovered;
+  return (
+    head(
+      d.title,
+      d.note,
+      button("修改事件", "event") +
+        button("推演机房停用", "tab", "", 2) +
+        button("复核全局方案", "tab", "primary", 3),
+    ) +
+    `<div class="layout"><section class="panel">
+  <div class="row section"><div class="tools"><h2>转排课表</h2><span class="sub">第 ${store.rev} 版</span></div>
+  <div class="tabs">${button("就近先排", "base", greedy ? "active" : "")}${button("全局调度", "best", !greedy ? "active" : "")}</div></div>
+  <div class="compare"><div><strong>${a.recovered} / ${a.cover}</strong><span>已安置人次</span></div><div><strong>${a.onTime}</strong><span>按时</span></div><div><strong>${a.recovered - a.onTime}</strong><span>延期</span></div><div><strong class="${un.length ? "risk" : ""}">${a.loss[0]}</strong><span>待协调</span></div>
+  <div class="delta">${greedy ? "按录入顺序分配" : delta ? "比就近先排多安置 " + delta + " 人次" : "两种方案安置人次相同"}</div></div>
+  ${un.length ? '<div class="pending"><strong>转人工协调</strong> ' + un.map((p) => button(d.courses.find((c) => c.id === p.id).name, "pick", "", p.id)).join("") + "</div>" : ""}
+  <div class="scroll"><table class="grid" style="min-width:${115 + 121 * d.slots.length}px"><thead><tr><th>备用机房</th>${d.slots.map((s) => "<th>" + s + "</th>").join("")}</tr></thead><tbody>
+  ${d.rooms
+    .map(
+      (r) =>
+        `<tr><td><b>${r.id}</b><small>${esc(r.building)} · ${r.cap} 座</small></td>${d.slots
+          .map((s, t) => {
+            const i = a.rows.findIndex((x) => x.t === t && x.room === r.id);
+            if (i < 0)
+              return r.open.includes(t)
+                ? '<td class="open">空闲</td>'
+                : '<td class="off"><span class="sub">未开放</span></td>';
+            const c = d.courses[i],
+              late = t > c.at;
+            return `<td><button type="button" class="slot ${late ? "delay" : ""} ${c.id === selected ? "chosen" : ""}" data-act="pick" data-id="${c.id}" aria-pressed="${c.id === selected}">${esc(c.name)}<span>${c.size} 人 · ${late ? "延后 " + (t - c.at) + " 段" : "按时"}</span></button></td>`;
+          })
+          .join("")}</tr>`,
+    )
+    .join("")}</tbody></table></div>
+  <div class="row bottom"><div class="key"><span class="legend">按时</span><span class="legend late">延期</span><span class="legend blocked">未开放</span></div>${button("查看两种方案差异", "tab", "link", 2)}</div></section>
+  ${detail(a, b)}</div><p class="caption">${greedy ? "就近先排仅用于对照，不进入交接。" : a.optimal ? "已证明当前约束与目标下的最优解。" : "已达节点上限，当前为可行解，尚未证明最优。"} 规则 ${Relay.rules} · 一门课占一个时段 · 点击课程查看分配依据。</p>`
+  );
+}
+function detail(a, b) {
+  const i = d.courses.findIndex((c) => c.id === selected),
+    c = d.courses[i],
+    p = a.rows[i],
+    q = b.rows[i],
+    t = p.t ?? c.at;
+  const r = d.rooms.find((r) => r.id === p.room);
+  const facts = [
+    ["授课教师", c.teacher + " · " + c.size + " 人"],
+    ["设备需求", c.tag + (c.access ? " · 无障碍通行" : "")],
+    ["允许时段", d.slots[c.at] + " 至 " + d.slots[c.latest]],
+    ["当前安排", fmt(p)],
+    ["对照安排", fmt(q)],
+  ];
+  const status = !r
+    ? "待协调"
+    : p.t === c.at
+      ? "按时"
+      : "延后 " + (p.t - c.at) + " 段";
+  return `<aside class="panel detail"><div class="section"><div class="row"><h2>${esc(c.name)}</h2>${flag(status, !r ? "bad" : p.t === c.at ? "good" : "")}</div><dl class="facts">${facts.map(([k, v]) => "<dt>" + k + "</dt><dd>" + esc(v) + "</dd>").join("")}</dl>
+  <p class="proof">${!r ? "本轮未能安置全班。请检查时间窗或协调其他兼容机房。" : esc(r.building) + " " + r.id + " 可容纳全班，剩余 " + (r.cap - c.size) + " 座，预计步行 " + r.walk + " 分钟。"}${p.t > c.at ? "原时段的可用性见下方。" : ""}</p></div>
+  <div class="pad"><h3>原时段核查 · ${d.slots[c.at]}</h3>
+  ${d.rooms
+    .map((x) => {
+      const reasons = Relay.barriers(c, x, c.at);
+      const conflict = a.rows.find(
+        (z) => z.t === c.at && z.room === x.id && z.id !== c.id,
+      );
+      const staff = a.rows.find(
+        (z, j) =>
+          z.t === c.at && z.id !== c.id && d.courses[j].teacher === c.teacher,
+      );
+      if (conflict)
+        reasons.push(d.courses.find((z) => z.id === conflict.id).name + "占用");
+      if (staff) reasons.push("教师另有课");
+      return (
+        '<div class="item row"><b>' +
+        x.id +
+        '</b><span class="fine ' +
+        (reasons.length ? "" : "safe") +
+        '">' +
+        esc(
+          reasons.join("，") ||
+            (x.id === p.room && t === c.at ? "已选用" : "可用"),
+        ) +
+        "</span></div>"
+      );
+    })
+    .join("")}${button("调整课程要求", "course", "wide", c.id)}</div></aside>`;
+}
+function table(headers, rows) {
+  return (
+    '<div class="scroll"><table class="data"><thead><tr>' +
+    headers.map((h) => "<th>" + h + "</th>").join("") +
+    "</tr></thead><tbody>" +
+    rows
+      .map(
+        (cells) =>
+          "<tr>" + cells.map((v) => "<td>" + v + "</td>").join("") + "</tr>",
+      )
+      .join("") +
+    "</tbody></table></div>"
+  );
+}
+function resources() {
+  return (
+    head(
+      "资源与课程",
+      "所有变更都会触发重排，并撤销已有复核。时间窗代表师生共同可用的连续时段。",
+      button("导入 JSON", "import") +
+        button("导出数据", "json") +
+        button("恢复样例", "reset") +
+        (history.length ? button("撤销上次修改", "undo") : ""),
+    ) +
+    '<section class="panel"><div class="section row"><h2>备用机房</h2>' +
+    button("新增机房", "room", "primary") +
+    "</div>" +
+    table(
+      ["机房", "座位", "设备能力", "无障碍", "步行", "开放时间", "操作"],
+      d.rooms.map((r) => [
+        esc(r.building) + " " + r.id,
+        r.cap,
+        r.tags.map((x) => '<span class="tag">' + esc(x) + "</span>").join(""),
+        r.access ? "有" : "无",
+        r.walk + " 分钟",
+        r.open.map((i) => d.slots[i]).join("  ") || flag("已停用", "bad"),
+        button("编辑", "room", "link", r.id),
+      ]),
+    ) +
+    '</section><section class="panel gap"><div class="section row"><h2>受影响课程</h2>' +
+    button("新增课程", "course", "primary") +
+    "</div>" +
+    table(
+      ["课程", "人数", "教师", "所需设备", "无障碍", "原时段", "最晚", "操作"],
+      d.courses.map((c) => [
+        c.id + " " + esc(c.name),
+        c.size,
+        esc(c.teacher),
+        esc(c.tag),
+        c.access ? "需要" : "不限",
+        d.slots[c.at],
+        d.slots[c.latest],
+        button("编辑", "course", "link", c.id),
+      ]),
+    ) +
+    '</section><p class="caption">可先导出样例再批量编辑。最多 12 门课、6 间机房和 5 个等长时段。请使用教师代号，不录入个人敏感信息。</p>'
+  );
+}
+function chart(a, name) {
+  return `<div class="item"><div class="row"><h3>${esc(name)}</h3><b>${a.recovered} / ${a.cover} 人次</b></div><div class="measure">${[a.onTime, a.recovered - a.onTime, a.loss[0]].map((x) => '<i style="width:' + (x / a.cover) * 100 + '%"></i>').join("")}</div><p>按时 ${a.onTime}　延期 ${a.recovered - a.onTime}　待协调 ${a.loss[0]}</p><p>延误 ${a.loss[1]} 人次·段　步行 ${a.loss[2]} 人·分钟</p></div>`;
+}
+function compareView() {
+  const { baseline: a, plan: b } = bundle;
+  if (!scenario) scenario = Relay.impact(d, d.rooms[0].id);
+  const s = scenario.plan,
+    room = d.rooms.find(
+      (r, i) => r.open.join() != scenario.data.rooms[i].open.join(),
+    ),
+    delta = s.recovered - b.recovered;
+  return (
+    head(
+      "方案推演",
+      "先尽量安置更多人次，再依次减少延误人次·段、步行人·分钟、待协调课程数。",
+      button("返回课表", "tab", "", 0),
+    ) +
+    `<div class="pair"><section class="panel pad"><h2>就近先排与全局调度</h2>${chart(a, "就近先排")}${chart(b, "全局调度")}<p class="proof">全局方案${b.optimal ? "已完成最优性验证" : "已到搜索上限"}。就近先排按录入顺序逐课选择最早、最近的机房。比较步行总量时，请同时留意安置人数。</p></section>
+  <section class="panel pad"><h2>如果机房状态改变</h2><p>选择一间机房，模拟全天关闭或全天开放。试算不会改动当前课表。</p>
+  <select id="what" aria-label="推演机房">${d.rooms.map((r) => '<option value="' + r.id + '" ' + (r.id === room.id ? "selected" : "") + ">" + (r.open.length ? "关闭" : "全天开放") + " " + r.id + " · " + esc(r.building) + "</option>").join("")}</select>
+  ${chart(s, "试算结果" + (s.optimal ? "" : "（可行解）"))}
+  <p class="proof">与当前全局方案相比，${delta ? "可安置人次" + (delta > 0 ? "增加 " : "减少 ") + Math.abs(delta) : "安置人次不变"}。共 ${s.rows.filter((p, i) => fmt(p) !== fmt(b.rows[i])).length} 门课变动。</p>${button("应用机房变更并重新排课", "apply", "wide primary")}</section></div>
+  <section class="panel gap"><div class="section"><h2>逐课变化</h2></div>${table(
+    ["课程", "人数", "原时段", "就近先排", "全局调度", "试算结果"],
+    d.courses.map((c, i) => [
+      esc(c.name),
+      c.size,
+      d.slots[c.at],
+      ...[a, b, s].map(
+        (z) =>
+          '<span class="' +
+          (!z.rows[i].room ? "risk" : z.rows[i].t > c.at ? "" : "safe") +
+          '">' +
+          fmt(z.rows[i]) +
+          "</span>",
+      ),
+    ]),
+  )}</section>`
+  );
+}
+function handover() {
+  const { plan, steps, messages } = bundle;
+  return (
+    head(
+      "复核与交接",
+      "仅对当前全局方案复核。记录保存在本浏览器，系统不会自动发送通知。",
+      button("导出交接单", "report", "primary") + button("下载复算包", "pack"),
+    ) +
+    `<div class="review"><div><section class="panel pad"><h2>协作记录 · 第 ${store.rev} 版</h2>
+  ${steps.map(([role, text]) => '<div class="item"><b>' + role + "</b><p>" + esc(text) + "</p></div>").join("")}</section>
+  <section class="panel gap pad"><h2>交接草稿</h2>${messages.map((m) => '<div class="item"><b>' + m.id + "</b><p>" + esc(m.body) + "</p></div>").join("")}</section></div>
+  <div><section class="panel pad"><h2>教务人工复核</h2>${chart(plan, "全局方案")}
+  ${
+    store.approved
+      ? '<p class="proof">' +
+        esc(store.approved.by) +
+        " 已复核，" +
+        esc(store.approved.time) +
+        "<br>" +
+        esc(store.approved.note) +
+        "</p>" +
+        button("撤回复核", "revoke", "wide")
+      : `<form id="approve"><p class="gap">请先线下确认转场时间、设备可用性与师生安排。此处仅记录人工意见。</p><label class="gap">复核人代号<input required maxlength="24" name="by" placeholder="如 教务 A"></label><label class="gap">协调说明<textarea required maxlength="500" name="note" placeholder="注明延期安排或待协调课程的负责人"></textarea></label>
+  <label class="check"><input type="checkbox" required>已核对师生时间与转场条件</label>${plan.loss[0] ? '<label class="check risk"><input required type="checkbox">确认仍有未安置课程并转人工</label>' : ""}<button class="primary wide">记录复核意见</button></form>`
+  }
+  </section><section class="panel pad gap"><h2>变更日志</h2><div class="logs">${store.logs.map((x) => '<div class="item"><b>第 ' + esc(x.rev) + " 版</b> <small>" + esc(x.time) + "</small><p>" + esc(x.text) + "</p></div>").join("") || "<p>初始样例，尚无变更。</p>"}</div></section></div></div>`
+  );
+}
+function render() {
+  $("#nav").innerHTML = tabs
+    .map((t, i) => button(t, "tab", view === i ? "active" : "", i))
+    .join("");
+  $("#save").textContent =
+    (JSON.stringify(d) === JSON.stringify(seed) ? "模拟数据" : "本地数据") +
+    (saved ? " · 离线工作台" : " · 临时会话");
+  $("#main").innerHTML = [board, resources, compareView, handover][view]();
+  for (const el of document.querySelectorAll(".scroll")) {
+    el.insertAdjacentHTML(
+      "afterbegin",
+      '<div class="swipe" style="position:sticky;left:0">左右滑动查看完整表格</div>',
+    );
+    el.classList.toggle("overflow", el.scrollWidth > el.clientWidth);
+  }
+}
+function modal(title, body, ok, submit, extra = "") {
+  $("#inside").innerHTML =
+    '<form id="edit"><div class="row"><h2>' +
+    esc(title) +
+    "</h2>" +
+    button("取消", "close", "link") +
+    "</div>" +
+    body +
+    '<div role="alert" class="error"></div><div class="row">' +
+    extra +
+    '<button class="primary">' +
+    esc(ok) +
+    "</button></div></form>";
+  $("#edit").onsubmit = (e) => {
+    e.preventDefault();
+    try {
+      submit(new FormData(e.currentTarget));
+      $("#dlg").close();
+    } catch (err) {
+      $(".error").textContent = err.message;
+    }
+  };
+  $("#dlg").showModal();
+}
+function edit(type, id) {
+  const isRoom = type === "room",
+    isEvt = type === "event",
+    key = isRoom ? "rooms" : "courses",
+    list = d[key],
+    o = isEvt ? d : list.find((x) => x.id === id) || {};
+  const f = (label, k, val = "", num = false, max = 24) =>
+    `<label>${label}<input required name="${k}" value="${esc(o[k] ?? val)}" ${num ? 'type="number" min="0" max="' + max + '"' : 'maxlength="' + max + '"'}></label>`;
+  const ch = (label, k, on, val = 1) =>
+    `<label class="check"><input name="${k}" type="checkbox" value="${val}" ${on ? "checked" : ""}>${label}</label>`;
+  const sel = (label, k) =>
+    `<label>${label}<select name="${k}">${d.slots.map((s, i) => '<option value="' + i + '" ' + (i === (o[k] ?? (k === "at" ? 0 : d.slots.length - 1)) ? "selected" : "") + ">" + s + "</option>").join("")}</select></label>`;
+  let fields = isEvt
+    ? f("事件名称", "title", "", false, 50) +
+      f("原地点", "source") +
+      '<label class="full">事件说明<textarea name="note" required maxlength="250">' +
+      esc(o.note) +
+      "</textarea></label>"
+    : f("编号（大写字母开头）", "id", "", false, 10) +
+      (isRoom
+        ? f("楼宇", "building") +
+          f("座位数", "cap", 40, true, 500) +
+          f("步行分钟", "walk", 5, true, 120) +
+          '<label class="full">设备能力，用逗号分隔<input required name="tags" value="' +
+          esc((o.tags || ["通用"]).join("，")) +
+          '"></label>' +
+          ch("有无障碍通道", "access", o.access) +
+          '<div class="full">开放时段<div class="tools">' +
+          d.slots
+            .map((s, i) => ch(s, "open", !id || o.open.includes(i), i))
+            .join("") +
+          "</div></div>"
+        : f("课程名称", "name") +
+          f("人数", "size", 30, true, 500) +
+          f("教师代号", "teacher") +
+          f("设备名称（精确匹配）", "tag", "通用", false, 12) +
+          ch("需要无障碍通行", "access", o.access) +
+          sel("原时段", "at") +
+          sel("最晚时段", "latest"));
+  const noun = isEvt ? "事件" : isRoom ? "机房" : "课程";
+  modal(
+    (id || isEvt ? "编辑" : "新增") + noun,
+    '<div class="fields">' + fields + "</div>",
+    "保存并重排",
+    (fd) => {
+      const data = clone(d),
+        obj = Object.fromEntries(fd);
+      for (const k in obj) obj[k] = obj[k].trim();
+      if (isEvt) Object.assign(data, obj);
+      else {
+        obj.access = fd.has("access");
+        for (const k of isRoom ? ["cap", "walk"] : ["size", "at", "latest"])
+          obj[k] = Number(obj[k]);
+        if (isRoom) {
+          obj.tags = obj.tags.split(/[,，]/).map((x) => x.trim());
+          obj.open = fd.getAll("open").map(Number);
+        }
+        if (id) data[key][list.indexOf(o)] = obj;
+        else data[key].push(obj);
+      }
+      replace(
+        data,
+        (id || isEvt ? "修改" : "新增") + noun + " " + (obj.id || obj.title),
+      );
+    },
+    id ? button("删除" + noun, "remove", "risk", type + ":" + id) : "",
+  );
+}
+function download(name, obj) {
+  const json = typeof obj !== "string",
+    url = URL.createObjectURL(
+      new Blob([json ? JSON.stringify(obj, null, 2) : "\uFEFF" + obj], {
+        type: json ? "application/json" : "text/plain;charset=utf-8",
+      }),
+    );
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "RelayLab-v" + store.rev + "-" + name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 6000);
+}
+function report() {
+  const { plan: p, baseline: b, messages } = bundle,
+    v = store.approved;
+  return [
+    "续课 RelayLab    实验课转排交接单    第 " + store.rev + " 版",
+    d.title,
+    d.note,
+    "原地点 " + d.source + "    " + clock() + "    " + Relay.rules,
+    v
+      ? "复核记录 " + v.by + "    " + v.time + "    " + v.note
+      : "待人工复核，禁止直接下发",
+    "已安置 " +
+      p.recovered +
+      "/" +
+      p.cover +
+      " 人次，按时 " +
+      p.onTime +
+      " 人次，待协调 " +
+      p.loss[0] +
+      " 人次。",
+    "就近先排可安置 " +
+      b.recovered +
+      " 人次。全局方案" +
+      (p.optimal ? "已证明模型内最优。" : "已达上限，仅为可行解。"),
+    "以下内容均为草稿，未发送。",
+    "",
+    ...messages.map((x, i) => d.courses[i].teacher + "    " + x.body),
+    "",
+    "变更日志",
+    ...store.logs.map((x) => [x.time, "v" + x.rev, x.text].join("    ")),
+  ].join("\n");
+}
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-act]");
+  if (!btn) return;
+  const { act, id } = btn.dataset;
+  try {
+    switch (act) {
+      case "tab":
+        jump(+id);
+        break;
+      case "pick": {
+        const left = $(".scroll").scrollLeft;
+        selected = id;
+        render();
+        $(".scroll").scrollLeft = left;
+        document.querySelector(".chosen")?.focus({ preventScroll: true });
+        if (innerWidth < 1131) $(".detail").scrollIntoView({ block: "start" });
+        break;
+      }
+      case "best":
+      case "base":
+        greedy = act === "base";
+        render();
+        $(".grid").classList.add("flip");
+        break;
+      case "course":
+      case "room":
+      case "event":
+        edit(act, id);
+        break;
+      case "close":
+        $("#dlg").close();
+        break;
+      case "remove": {
+        const [type, code] = id.split(":"),
+          k = type === "room" ? "rooms" : "courses",
+          data = clone(d);
+        data[k] = data[k].filter((x) => x.id !== code);
+        $("#dlg").close();
+        modal(
+          "删除 " + code,
+          '<p class="gap">删除后将重新排课，已有复核随之撤销。</p>',
+          "确定删除",
+          () => replace(data, "删除 " + code),
+        );
+        break;
+      }
+      case "apply": {
+        const target = $("#what").value;
+        replace(scenario.data, "应用机房状态变更 " + target);
+        jump(0);
+        break;
+      }
+      case "reset":
+        modal(
+          "恢复模拟课表",
+          '<p class="gap">将替换当前事件，保留变更日志。建议先导出数据。</p>',
+          "恢复样例",
+          () => replace(clone(seed), "恢复样例"),
+        );
+        break;
+      case "undo":
+        if (history.length) replace(history.pop(), "撤销上次数据修改", true);
+        break;
+      case "import":
+        $("#file").click();
+        break;
+      case "json":
+        download("data.json", d);
+        break;
+      case "pack":
+        download("bundle.json", {
+          rules: Relay.rules,
+          ...store,
+          results: bundle,
+        });
+        break;
+      case "report":
+        download("交接单.txt", report());
+        break;
+      case "revoke":
+        record("撤回复核 " + store.approved.by);
+        store.approved = null;
+        save();
+        render();
+        break;
+    }
+  } catch (err) {
+    toast(err.message);
+  }
+});
+document.addEventListener("change", async (e) => {
+  if (e.target.id === "what") {
+    scenario = Relay.impact(d, e.target.value);
+    render();
+    $("#what").focus();
+  }
+  if (e.target.id === "file") {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 1500000) throw Error("文件须小于 1.5 MB");
+      const raw = JSON.parse(await file.text()),
+        data = Relay.validate(raw.data ?? raw);
+      modal(
+        "确认替换课表",
+        '<p class="gap">' +
+          esc(data.title) +
+          "，共 " +
+          data.courses.length +
+          " 门课。仅导入输入数据，将重新排课并清除复核状态。</p>",
+        "导入并重排",
+        () => replace(data, "导入课表 " + data.title),
+      );
+    } catch (err) {
+      toast(
+        "导入失败，原数据已保留。" +
+          (err instanceof SyntaxError ? "请检查 JSON 格式" : err.message),
+      );
+    } finally {
+      e.target.value = "";
+    }
+  }
+});
+document.addEventListener("submit", (e) => {
+  if (e.target.id !== "approve") return;
+  e.preventDefault();
+  const fd = new FormData(e.target),
+    by = fd.get("by").trim(),
+    note = fd.get("note").trim();
+  if (!by || !note) return toast("请填写复核人代号和协调说明");
+  Team.review(d, bundle.plan);
+  store.approved = { by, note, time: clock() };
+  record(by + " 复核，" + note);
+  save();
+  render();
+  toast("已记录复核意见，未发送通知");
+});
+render();
+</script></body></html>

@@ -1,0 +1,14 @@
+{
+  "cases": 500,
+  "improvedCoverage": 441,
+  "equalCoverage": 59,
+  "betterObjective": 484,
+  "fullSearch": 500,
+  "greedyRecovered": 125849,
+  "restrictedRecovered": 142018,
+  "globalRecovered": 147897,
+  "total": 188786,
+  "maxNodes": 9099,
+  "beatsRestricted": 365,
+  "beatsRestrictedCoverage": 266
+}
